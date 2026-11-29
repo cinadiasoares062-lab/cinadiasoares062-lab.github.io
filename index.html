@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cinadia Soares — Profil Pribadi</title>
+
+  <!-- Memuat Google Font: Inter untuk tipografi yang bersih dan modern -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Memuat Tailwind CSS melalui CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Konfigurasi Tailwind CSS untuk dukungan Dark Mode berbasis class dan font Inter -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-stone-50 text-stone-800 dark:bg-stone-950 dark:text-stone-100 font-sans antialiased selection:bg-rose-800 selection:text-white transition-colors duration-300">
+
+  <!-- Wadah Notifikasi Toast (Menggantikan fungsi alert bawaan browser) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs sm:max-w-sm"></div>
+
+  <!-- Bagian Header & Navigasi Utama -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-white/80 dark:bg-stone-900/80 border-b border-stone-200/80 dark:border-stone-800/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Logo & Inisial Nama -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-rose-800 to-rose-950 text-white font-bold text-sm flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+          CS
+        </div>
+        <span class="font-bold text-base sm:text-lg tracking-tight text-stone-900 dark:text-white">
+          Cinadia<span class="text-rose-800 dark:text-rose-400">.</span>
+        </span>
+      </a>
+
+      <!-- Menu Navigasi untuk Layar Desktop -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600 dark:text-stone-300">
+        <a href="#tentang" class="hover:text-rose-800 dark:hover:text-rose-400 transition-colors py-2">Tentang Saya</a>
+        <a href="#biodata" class="hover:text-rose-800 dark:hover:text-rose-400 transition-colors py-2">Biodata</a>
+        <a href="#zodiak" class="hover:text-rose-800 dark:hover:text-rose-400 transition-colors py-2">Zodiak Virgo</a>
+        <a href="#kontak" class="hover:text-rose-800 dark:hover:text-rose-400 transition-colors py-2">Kontak</a>
+      </nav>
+
+      <!-- Tombol Pengaturan Tema & Salin Profil -->
+      <div class="flex items-center gap-2">
+        <!-- Tombol Ubah Mode Gelap / Terang -->
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Ubah Tema Tampilan"
+          class="p-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 transition-colors"
+        >
+          <!-- Ikon Matahari (Tampil saat Mode Gelap aktif) -->
+          <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Ikon Bulan (Tampil saat Mode Terang aktif) -->
+          <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- Tombol Salin Ringkasan Profil -->
+        <button
+          id="copy-profile-btn"
+          type="button"
+          class="px-3.5 py-2.5 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs sm:text-sm font-medium shadow-sm transition-all active:scale-95 flex items-center gap-1.5"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Salin Profil</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Konten Utama Website -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-8 sm:space-y-12">
+
+    <!-- Bagian 1: Kartu Profil Utama (Hero Section) -->
+    <section id="tentang" class="rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 shadow-sm overflow-hidden">
+      <!-- Sampul Atas Bernuansa Maroon -->
+      <div class="relative h-36 sm:h-48 bg-gradient-to-r from-rose-950 via-rose-900 to-stone-900 overflow-hidden">
+        <!-- Pola Dekorasi Geometris SVG -->
+        <svg class="absolute inset-0 w-full h-full opacity-15" viewBox="0 0 800 200" fill="none" preserveAspectRatio="none">
+          <circle cx="700" cy="40" r="140" stroke="white" stroke-width="2" />
+          <circle cx="700" cy="40" r="90" stroke="white" stroke-width="1.5" />
+          <path d="M0 160 L120 80 L240 160 L360 80 L480 160" stroke="white" stroke-width="2" fill="none" />
+        </svg>
+        <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-medium flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Profil Pribadi</span>
+        </div>
+      </div>
+
+      <!-- Area Foto Profil & Informasi Utama -->
+      <div class="px-5 sm:px-8 pb-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-16 sm:-mt-20 mb-6">
+          <!-- Bingkai Foto Profil -->
+          <div class="relative inline-block self-start">
+            <div class="w-32 h-32 sm:w-40 sm:h-40 rounded-3xl ring-4 ring-white dark:ring-stone-900 bg-rose-950 shadow-xl overflow-hidden relative group">
+              <!-- Foto Profil (Mengarah ke IMG_3236.heic dengan fallback otomatis) -->
+              <img
+                id="profile-photo"
+                src="IMG_3236.heic"
+                alt="Foto Profil Cinadia Soares"
+                class="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+              />
+              <!-- Overlay Interaktif untuk Mengganti Foto -->
+              <label
+                for="photo-input"
+                title="Klik untuk memilih atau mengganti foto"
+                class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center text-white text-xs font-medium cursor-pointer p-2 text-center"
+              >
+                <svg class="w-6 h-6 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <span>Ganti Foto</span>
+              </label>
+            </div>
+            <!-- Input File Tersembunyi untuk Unggah Foto dari Perangkat -->
+            <input type="file" id="photo-input" accept="image/*" class="hidden" />
+          </div>
+
+          <!-- Tombol Aksi Cepat -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label
+              for="photo-input"
+              class="cursor-pointer px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-100 text-xs sm:text-sm font-medium transition-colors flex items-center gap-2"
+            >
+              <svg class="w-4 h-4 text-rose-800 dark:text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span>Pilih Foto Saya</span>
+            </label>
+
+            <button
+              id="edit-bio-toggle"
+              type="button"
+              class="px-4 py-2.5 rounded-xl border border-stone-200 dark:border-stone-700 hover:border-rose-800 dark:hover:border-rose-500 text-stone-700 dark:text-stone-200 text-xs sm:text-sm font-medium transition-colors flex items-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+              <span>Edit Bio</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Nama Lengkap, Lencana Zodiak, Usia, dan Deskripsi Diri -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-stone-900 dark:text-white">
+              Cinadia Soares
+            </h1>
+            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-900 dark:bg-rose-950/80 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60">
+              ♍ Virgo
+            </span>
+            <span id="age-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-stone-100 text-stone-700 dark:bg-stone-800 dark:text-stone-300">
+              20 Tahun
+            </span>
+          </div>
+
+          <p class="text-sm sm:text-base text-stone-500 dark:text-stone-400 flex items-center gap-1.5">
+            <svg class="w-4 h-4 text-rose-800 dark:text-rose-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Malalayang Bahu</span>
+            
+          </p>
+
+          <!-- Paragraf Bio -->
+          <p id="bio-display" class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed max-w-3xl pt-1">
+            Halo! Saya Cinadia Soares, lahir pada 13 September 2006 dan saat ini tinggal di Malalayang Bahu. Sebagai seorang Virgo, saya menyukai ketelitian, ketenangan, serta hal-hal positif yang membawa inspirasi setiap hari.
+          </p>
+
+          <!-- Form Pengeditan Bio (Tersembunyi secara default) -->
+          <div id="bio-editor" class="hidden pt-2 space-y-3 max-w-2xl">
+            <textarea
+              id="bio-textarea"
+              rows="3"
+              class="w-full p-3.5 rounded-2xl bg-stone-50 dark:bg-stone-800 border border-stone-300 dark:border-stone-700 text-sm text-stone-800 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-rose-800"
+              placeholder="Tulis deskripsi singkat tentang diri Anda..."
+            ></textarea>
+            <div class="flex items-center gap-2">
+              <button
+                id="save-bio-btn"
+                type="button"
+                class="px-4 py-2 rounded-xl bg-rose-900 hover:bg-rose-800 text-white text-xs sm:text-sm font-medium transition-colors"
+              >
+                Simpan Perubahan
+              </button>
+              <button
+                id="cancel-bio-btn"
+                type="button"
+                class="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-300 text-xs sm:text-sm font-medium transition-colors"
+              >
+                Batal
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 2: Kartu Biodata Lengkap (Grid 4 Kolom Responsif) -->
+    <section id="biodata" class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-white flex items-center gap-2">
+          <span class="w-2 h-6 rounded-full bg-rose-800"></span>
+          <span>Biodata Lengkap</span>
+        </h2>
+        <span class="text-xs text-stone-500 dark:text-stone-400">Informasi Pribadi</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Kartu 1: Nama -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 shadow-sm hover:border-rose-300 dark:hover:border-rose-800/70 transition-all">
+          <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-400 flex items-center justify-center mb-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+          </div>
+          <p class="text-xs font-medium text-stone-400 uppercase tracking-wider">Nama Lengkap</p>
+          <p class="text-base sm:text-lg font-bold text-stone-900 dark:text-white mt-1">Cinadia Soares</p>
+        </div>
+
+        <!-- Kartu 2: Tanggal Lahir -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 shadow-sm hover:border-rose-300 dark:hover:border-rose-800/70 transition-all">
+          <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-400 flex items-center justify-center mb-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <p class="text-xs font-medium text-stone-400 uppercase tracking-wider">Tanggal Lahir</p>
+          <p class="text-base sm:text-lg font-bold text-stone-900 dark:text-white mt-1">13 September 2006</p>
+        </div>
+
+        <!-- Kartu 3: Tempat Tinggal -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 shadow-sm hover:border-rose-300 dark:hover:border-rose-800/70 transition-all">
+          <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-400 flex items-center justify-center mb-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+          </div>
+          <p class="text-xs font-medium text-stone-400 uppercase tracking-wider">Tempat Tinggal</p>
+          <p class="text-base sm:text-lg font-bold text-stone-900 dark:text-white mt-1">Malalayang Bahu</p>
+        </div>
+
+        <!-- Kartu 4: Zodiak -->
+        <div class="p-5 rounded-2xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 shadow-sm hover:border-rose-300 dark:hover:border-rose-800/70 transition-all">
+          <div class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-400 flex items-center justify-center mb-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+            </svg>
+          </div>
+          <p class="text-xs font-medium text-stone-400 uppercase tracking-wider">Zodiak</p>
+          <p class="text-base sm:text-lg font-bold text-stone-900 dark:text-white mt-1">Virgo (♍)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 3: Karakter Zodiak Virgo & Hitung Mundur Ulang Tahun -->
+    <section id="zodiak" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Kartu Detail Zodiak Virgo -->
+      <div class="lg:col-span-2 p-6 sm:p-8 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 shadow-sm flex flex-col justify-between space-y-6">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-rose-800 to-rose-950 text-white text-2xl flex items-center justify-center shadow-md">
+                ♍
+              </div>
+              <div>
+                <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-white">Karakter Zodiak Virgo</h2>
+                <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400">23 Agustus – 22 September • Elemen Tanah</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-900 dark:bg-amber-950/60 dark:text-amber-300">
+              Planet Merkurius
+            </span>
+          </div>
+
+          <p class="text-sm sm:text-base text-stone-600 dark:text-stone-300 leading-relaxed">
+            Lahir pada <strong class="text-stone-900 dark:text-white">13 September</strong> menjadikan Cinadia berada di bawah naungan zodiak <strong class="text-rose-800 dark:text-rose-400">Virgo</strong>. Pemilik zodiak ini dikenal memiliki perhatian tinggi terhadap detail, setia kepada orang terdekat, pekerja keras, serta selalu berusaha memberikan yang terbaik dalam setiap kesempatan.
+          </p>
+
+          <!-- Tag Sifat Positif Virgo -->
+          <div class="flex flex-wrap gap-2 pt-1">
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200">✨ Teliti & Teratur</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200">🤍 Setia & Peduli</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200">🌿 Tenang & Praktis</span>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-200">🎯 Pekerja Keras</span>
+          </div>
+        </div>
+
+        <!-- Kutipan Harian Interaktif -->
+        <div class="p-4 rounded-2xl bg-rose-50/80 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <p id="virgo-quote" class="text-xs sm:text-sm italic text-rose-950 dark:text-rose-200">
+            "Ketelitian dan ketulusan hati adalah kekuatan terbesar seorang Virgo."
+          </p>
+          <button
+            id="next-quote-btn"
+            type="button"
+            class="shrink-0 px-3 py-2 rounded-xl bg-white dark:bg-stone-800 hover:bg-rose-100 dark:hover:bg-stone-700 text-rose-900 dark:text-rose-300 text-xs font-semibold shadow-sm transition-colors"
+          >
+            Kutipan Lain ↻
+          </button>
+        </div>
+      </div>
+
+      <!-- Kartu Hitung Mundur Ulang Tahun -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-rose-950 via-rose-900 to-stone-900 text-white shadow-md flex flex-col justify-between space-y-6">
+        <div class="space-y-2">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-medium">
+            🎂 Momen Spesial
+          </span>
+          <h3 class="text-xl font-bold">Menuju 13 September</h3>
+          <p class="text-xs sm:text-sm text-rose-200/90">
+            Hitung mundur menuju perayaan ulang tahun Cinadia berikutnya:
+          </p>
+        </div>
+
+        <!-- Kotak Angka Hitung Mundur -->
+        <div class="grid grid-cols-3 gap-2.5 text-center">
+          <div class="p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
+            <span id="cd-days" class="block text-2xl sm:text-3xl font-extrabold">--</span>
+            <span class="text-[11px] uppercase tracking-wider text-rose-200">Hari</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
+            <span id="cd-hours" class="block text-2xl sm:text-3xl font-extrabold">--</span>
+            <span class="text-[11px] uppercase tracking-wider text-rose-200">Jam</span>
+          </div>
+          <div class="p-3 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/10">
+            <span id="cd-mins" class="block text-2xl sm:text-3xl font-extrabold">--</span>
+            <span class="text-[11px] uppercase tracking-wider text-rose-200">Menit</span>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-white/15 flex items-center justify-between text-xs text-rose-200">
+          <span>Lahir: 13 Sep 2006</span>
+          <span id="next-age-label" class="font-semibold text-white">Menuju Usia 21</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagian 4: Lokasi & Tautan Bagikan Biodata -->
+    <section id="kontak" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-stone-900 border border-stone-200/80 dark:border-stone-800 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-xl">
+          <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-white">
+            Terhubung dengan Cinadia
+          </h2>
+          <p class="text-sm text-stone-600 dark:text-stone-400">
+            Beralamat di <strong class="text-stone-800 dark:text-stone-200">Malalayang Bahu</strong>. Jangan ragu untuk menyapa atau membagikan kartu profil ini kepada teman dan kerabat.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Malalayang+Bahu+Manado"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-3 rounded-2xl bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-stone-800 dark:text-stone-100 text-sm font-medium transition-colors flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 text-rose-800 dark:text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <span>Lihat Malalayang Bahu</span>
+          </a>
+
+          <button
+            id="share-card-btn"
+            type="button"
+            class="px-5 py-3 rounded-2xl bg-rose-900 hover:bg-rose-800 text-white text-sm font-semibold shadow-sm transition-all active:scale-95 flex items-center gap-2"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>Bagikan Biodata</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bagian Footer -->
+  <footer class="border-t border-stone-200/80 dark:border-stone-800/80 py-6 mt-8">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400">
+      <p>© <span id="footer-year">2026</span> Cinadia Soares. Seluruh hak cipta dilindungi.</p>
+      <p>Malalayang Bahu • 13 September 2006 • Virgo ♍</p>
+    </div>
+  </footer>
+
+  <!-- Skrip JavaScript untuk Seluruh Fitur Interaktif -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Sistem Notifikasi Toast (Menggantikan alert() agar tampilan lebih ramah pengguna)
+      function showToast(message) {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        toast.className = 'pointer-events-auto px-4 py-3 rounded-2xl bg-stone-900 dark:bg-stone-100 text-white dark:text-stone-900 text-xs sm:text-sm font-medium shadow-lg border border-stone-700 dark:border-stone-300 transition-all duration-300 transform translate-y-2 opacity-0';
+        toast.textContent = message;
+
+        container.appendChild(toast);
+
+        // Animasi muncul secara halus
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        // Menghapus notifikasi otomatis setelah 3.2 detik
+        setTimeout(() => {
+          toast.classList.add('translate-y-2', 'opacity-0');
+          setTimeout(() => {
+            if (toast.parentNode) toast.parentNode.removeChild(toast);
+          }, 300);
+        }, 3200);
+      }
+
+      // 2. Pengelolaan Foto Profil, Fallback Otomatis, & Simpan Pilihan Foto ke Penyimpanan Lokal
+      const profilePhoto = document.getElementById('profile-photo');
+      const photoInput = document.getElementById('photo-input');
+
+      // Avatar SVG bawaan apabila file IMG_3236.heic belum berada di folder yang sama atau browser tidak mendukung format HEIC
+      const defaultAvatarSvg = "data:image/svg+xml;utf8," + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">' +
+        '<defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">' +
+        '<stop offset="0%" stop-color="#881337"/><stop offset="100%" stop-color="#4c0519"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="400" height="400" fill="url(#bg)"/>' +
+        '<circle cx="200" cy="145" r="58" fill="#ffe4e6" opacity="0.92"/>' +
+        '<path d="M95 350 C95 268, 305 268, 305 350 Z" fill="#ffe4e6" opacity="0.92"/>' +
+        '<text x="200" y="382" font-family="sans-serif" font-size="18" font-weight="bold" fill="#fecdd3" text-anchor="middle">Cinadia Soares</text>' +
+        '</svg>'
+      );
+
+      // Cek apakah pengguna sebelumnya sudah memilih foto melalui tombol "Pilih Foto Saya"
+      try {
+        const savedPhoto = localStorage.getItem('cinadia_photo');
+        if (savedPhoto && profilePhoto) {
+          profilePhoto.src = savedPhoto;
+        }
+      } catch (e) {
+        // Abaikan jika localStorage tidak tersedia
+      }
+
+      if (profilePhoto) {
+        profilePhoto.addEventListener('error', function () {
+          // Cegah loop tak terbatas jika fallback sudah terpasang
+          if (this.dataset.fallbackApplied === 'true') return;
+          this.dataset.fallbackApplied = 'true';
+          this.src = defaultAvatarSvg;
+        });
+      }
+
+      // Event listener saat pengguna memilih foto baru dari galeri/perangkat
+      if (photoInput && profilePhoto) {
+        photoInput.addEventListener('change', (event) => {
+          try {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (loadEvent) {
+              const resultUrl = loadEvent.target.result;
+              profilePhoto.dataset.fallbackApplied = 'false';
+              profilePhoto.src = resultUrl;
+              try {
+                localStorage.setItem('cinadia_photo', resultUrl);
+              } catch (storageErr) {
+                // Abaikan jika ukuran gambar melebihi kuota localStorage
+              }
+              showToast('Foto profil berhasil diperbarui!');
+            };
+            reader.readAsDataURL(file);
+          } catch (err) {
+            showToast('Gagal memuat foto. Pastikan format gambar didukung browser.');
+          }
+        });
+      }
+
+      // 3. Pengaturan Tema Gelap / Terang (Dark / Light Mode)
+      const themeToggle = document.getElementById('theme-toggle');
+      const htmlEl = document.documentElement;
+
+      try {
+        const savedTheme = localStorage.getItem('cinadia_theme');
+        if (savedTheme === 'dark') {
+          htmlEl.classList.add('dark');
+        }
+      } catch (e) {
+        // Abaikan jika localStorage dibatasi
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener('click', () => {
+          htmlEl.classList.toggle('dark');
+          const isDark = htmlEl.classList.contains('dark');
+          try {
+            localStorage.setItem('cinadia_theme', isDark ? 'dark' : 'light');
+          } catch (e) {
+            // Abaikan error storage
+          }
+          showToast(isDark ? 'Mode gelap diaktifkan' : 'Mode terang diaktifkan');
+        });
+      }
+
+      // 4. Perhitungan Usia Otomatis & Hitung Mundur Ulang Tahun (13 September 2006)
+      function updateBirthdayStats() {
+        const now = new Date();
+        const birthYear = 2006;
+        const birthMonth = 8; // Bulan September pada objek Date JavaScript dimulai dari 0 (8 = September)
+        const birthDay = 13;
+
+        // Hitung usia saat ini berdasarkan tanggal hari ini
+        let age = now.getFullYear() - birthYear;
+        const hasHadBirthdayThisYear =
+          now.getMonth() > birthMonth ||
+          (now.getMonth() === birthMonth && now.getDate() >= birthDay);
+
+        if (!hasHadBirthdayThisYear) {
+          age -= 1;
+        }
+
+        const ageBadge = document.getElementById('age-badge');
+        if (ageBadge) {
+          ageBadge.textContent = `${age} Tahun`;
+        }
+
+        const nextAgeLabel = document.getElementById('next-age-label');
+        if (nextAgeLabel) {
+          nextAgeLabel.textContent = `Menuju Usia ${age + 1}`;
+        }
+
+        // Menentukan tanggal 13 September berikutnya untuk hitung mundur
+        let nextBirthdayYear = now.getFullYear();
+        if (hasHadBirthdayThisYear) {
+          nextBirthdayYear += 1;
+        }
+
+        const nextBirthday = new Date(nextBirthdayYear, birthMonth, birthDay, 0, 0, 0);
+        const diffMs = nextBirthday - now;
+
+        const days = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));
+        const hours = Math.max(0, Math.floor((diffMs / (1000 * 60 * 60)) % 24));
+        const mins = Math.max(0, Math.floor((diffMs / 1000 / 60) % 60));
+
+        const cdDays = document.getElementById('cd-days');
+        const cdHours = document.getElementById('cd-hours');
+        const cdMins = document.getElementById('cd-mins');
+
+        if (cdDays) cdDays.textContent = String(days).padStart(2, '0');
+        if (cdHours) cdHours.textContent = String(hours).padStart(2, '0');
+        if (cdMins) cdMins.textContent = String(mins).padStart(2, '0');
+
+        const footerYear = document.getElementById('footer-year');
+        if (footerYear) footerYear.textContent = now.getFullYear();
+      }
+
+      updateBirthdayStats();
+      setInterval(updateBirthdayStats, 60000);
+
+      // 5. Kutipan Zodiak Virgo Interaktif
+      const virgoQuotes = [
+        '"Ketelitian dan ketulusan hati adalah kekuatan terbesar seorang Virgo."',
+        '"Langkah kecil yang konsisten selalu membawa Virgo menuju hasil terbaik."',
+        '"Ketenangan pikiran dan hati yang tulus membuat setiap hari lebih bermakna."',
+        '"Menjadi diri sendiri dengan penuh tanggung jawab adalah pesona sejati Virgo."'
+      ];
+      let currentQuoteIndex = 0;
+
+      const nextQuoteBtn = document.getElementById('next-quote-btn');
+      const virgoQuoteEl = document.getElementById('virgo-quote');
+
+      if (nextQuoteBtn && virgoQuoteEl) {
+        nextQuoteBtn.addEventListener('click', () => {
+          currentQuoteIndex = (currentQuoteIndex + 1) % virgoQuotes.length;
+          virgoQuoteEl.textContent = virgoQuotes[currentQuoteIndex];
+        });
+      }
+
+      // 6. Editor Bio Singkat (Tersimpan otomatis di browser pengguna)
+      const editBioToggle = document.getElementById('edit-bio-toggle');
+      const bioDisplay = document.getElementById('bio-display');
+      const bioEditor = document.getElementById('bio-editor');
+      const bioTextarea = document.getElementById('bio-textarea');
+      const saveBioBtn = document.getElementById('save-bio-btn');
+      const cancelBioBtn = document.getElementById('cancel-bio-btn');
+
+      try {
+        const savedBio = localStorage.getItem('cinadia_bio');
+        if (savedBio && bioDisplay) {
+          bioDisplay.textContent = savedBio;
+        }
+      } catch (e) {
+        // Abaikan error storage
+      }
+
+      if (editBioToggle && bioEditor && bioTextarea && bioDisplay) {
+        editBioToggle.addEventListener('click', () => {
+          bioTextarea.value = bioDisplay.textContent.trim();
+          bioDisplay.classList.add('hidden');
+          bioEditor.classList.remove('hidden');
+          bioTextarea.focus();
+        });
+      }
+
+      if (cancelBioBtn && bioEditor && bioDisplay) {
+        cancelBioBtn.addEventListener('click', () => {
+          bioEditor.classList.add('hidden');
+          bioDisplay.classList.remove('hidden');
+        });
+      }
+
+      if (saveBioBtn && bioEditor && bioDisplay && bioTextarea) {
+        saveBioBtn.addEventListener('click', () => {
+          const updatedBio = bioTextarea.value.trim();
+          if (updatedBio) {
+            bioDisplay.textContent = updatedBio;
+            try {
+              localStorage.setItem('cinadia_bio', updatedBio);
+            } catch (e) {
+              // Abaikan error storage
+            }
+            showToast('Deskripsi bio berhasil disimpan!');
+          }
+          bioEditor.classList.add('hidden');
+          bioDisplay.classList.remove('hidden');
+        });
+      }
+
+      // 7. Fungsi Salin Biodata ke Clipboard
+      function copyProfileText() {
+        const profileSummary = [
+          'Profil Pribadi',
+          'Nama: Cinadia Soares',
+          'Tanggal Lahir: 13 September 2006',
+          'Tempat Tinggal: Malalayang Bahu',
+          'Zodiak: Virgo'
+        ].join('\n');
+
+        try {
+          const tempTextarea = document.createElement('textarea');
+          tempTextarea.value = profileSummary;
+          tempTextarea.style.position = 'fixed';
+          tempTextarea.style.opacity = '0';
+          document.body.appendChild(tempTextarea);
+          tempTextarea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempTextarea);
+          showToast('Biodata Cinadia Soares berhasil disalin!');
+        } catch (err) {
+          showToast('Tidak dapat menyalin biodata secara otomatis.');
+        }
+      }
+
+      const copyProfileBtn = document.getElementById('copy-profile-btn');
+      const shareCardBtn = document.getElementById('share-card-btn');
+
+      if (copyProfileBtn) copyProfileBtn.addEventListener('click', copyProfileText);
+      if (shareCardBtn) shareCardBtn.addEventListener('click', copyProfileText);
+    });
+  </script>
+</body>
+</html>
